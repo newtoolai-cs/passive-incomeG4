@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LIVE Gifts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 56px 20px 18px;
+    background: linear-gradient(180deg, rgba(30, 10, 30, 0.97) 0%, rgba(15, 5, 20, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .header h1 .live-badge {
+    color: #ff2d55;
+    font-weight: 900;
+  }
+
+  .header h1 .gifts-text {
+    color: #fff;
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 400;
+  }
+
+  .header-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* Hero Showcase */
+  .hero-showcase {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(120, 40, 200, 0.3) 0%, rgba(0, 0, 0, 0.9) 70%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(0, 200, 255, 0.15) 0%, rgba(120, 50, 255, 0.08) 50%, transparent 70%);
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  }
+
+  .tiktok-live-badge {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 30px;
+  }
+
+  .tt-live-logo {
+    font-size: 52px;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1;
+    letter-spacing: -2px;
+    text-shadow: 0 0 40px rgba(0, 200, 255, 0.5), 0 0 80px rgba(120, 50, 255, 0.3);
+    margin-bottom: 12px;
+  }
+
+  .tt-live-logo .tiktok-text {
+    background: linear-gradient(135deg, #25f4ee, #fe2c55, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    font-size: 48px;
+  }
+
+  .tt-live-logo .live-text {
+    background: linear-gradient(135deg, #a855f7, #6366f1, #25f4ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    font-size: 60px;
+    letter-spacing: 8px;
+  }
+
+  .sparkle-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    animation: sparkleFloat 3s ease-in-out infinite;
+  }
+
+  .sparkle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+  .sparkle:nth-child(2) { top: 25%; right: 15%; animation-delay: 0.5s; }
+  .sparkle:nth-child(3) { top: 60%; left: 20%; animation-delay: 1s; }
+  .sparkle:nth-child(4) { top: 70%; right: 10%; animation-delay: 1.5s; }
+  .sparkle:nth-child(5) { top: 40%; left: 5%; animation-delay: 0.3s; }
+  .sparkle:nth-child(6) { top: 80%; right: 25%; animation-delay: 0.8s; }
+  .sparkle:nth-child(7) { top: 10%; left: 50%; animation-delay: 1.2s; }
+  .sparkle:nth-child(8) { top: 50%; right: 5%; animation-delay: 2s; }
+
+  @keyframes sparkleFloat {
+    0%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+    50% { opacity: 1; transform: scale(1) translateY(-10px); }
+  }
+
+  /* Gift Cards Section */
+  .section-title {
+    padding: 24px 20px 16px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .section-title .highlight {
+    color: #fe2c55;
+  }
+
+  /* Featured Gift Carousel */
+  .featured-carousel {
+    padding: 0 16px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 20px;
+  }
+
+  .featured-carousel::-webkit-scrollbar { display: none; }
+
+  .featured-card {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #1a0a2e 0%, #0d0415 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .featured-card-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+  }
+
+  .featured-card-bg.phoenix {
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 100, 0, 0.6) 0%, transparent 70%);
+  }
+
+  .featured-card-bg.ice {
+    background: radial-gradient(ellipse at 50% 50%, rgba(0, 150, 255, 0.6) 0%, transparent 70%);
+  }
+
+  .featured-card-bg.universe {
+    background: radial-gradient(ellipse at 50% 50%, rgba(120, 50, 255, 0.6) 0%, transparent 70%);
+  }
+
+  .featured-card-bg.lion {
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 180, 0, 0.6) 0%, transparent 70%);
+  }
+
+  .featured-card-bg.dragon {
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 50, 50, 0.5) 0%, transparent 70%);
+  }
+
+  .featured-card-bg.pegasus {
+    background: radial-gradient(ellipse at 50% 50%, rgba(200, 150, 255, 0.5) 0%, transparent 70%);
+  }
+
+  .featured-card-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    width: 75%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.1));
+    z-index: 1;
+  }
+
+  .featured-card-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 20px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+    z-index: 2;
+  }
+
+  .featured-card-name {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .featured-card-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .coin-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    position: relative;
+  }
+
+  .coin-icon::after {
+    content: '¢';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    color: #a06800;
+    font-weight: 900;
+  }
+
+  .featured-card-wrapper {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .get-btn {
+    background: linear-gradient(135deg, #fe2c55, #ff0050);
+    border: none;
+    color: #fff;
+    padding: 12px 40px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 20px rgba(254, 44, 85, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .get-btn:active {
+    transform: scale(0.95);
+  }
+
+  .get-btn.selected {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+    pointer-events: none;
+    font-size: 22px;
+  }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    animation: confettiFall 1.2s ease-out forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(120px) rotate(720deg) scale(0.3); }
+  }
+
+  /* Gift Grid */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 0 16px 16px;
+  }
+
+  .gift-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 4px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .gift-item:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .gift-item img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.06));
+  }
+
+  .gift-item-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2px;
+    line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gift-item-price {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .gift-item-price .mini-coin {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    display: inline-block;
+  }
+
+  /* Stars Section */
+  .stars-section {
+    padding: 24px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stars-banner {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1a0533 0%, #0f0520 50%, #1a0a2e 100%);
+    padding: 30px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .stars-banner-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(254, 44, 85, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 30% 70%, rgba(120, 50, 255, 0.1) 0%, transparent 60%);
+  }
+
+  .stars-banner-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .stars-banner-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(254, 44, 85, 0.3));
+  }
+
+  .stars-banner-text h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #fff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stars-banner-text p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+  }
+
+  .stars-price-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFD700;
+  }
+
+  /* Exclusive Row */
+  .exclusive-row {
+    padding: 0 16px 16px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .exclusive-row::-webkit-scrollbar { display: none; }
+
+  .exclusive-item {
+    flex: 0 0 auto;
+    width: 140px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 16px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .exclusive-item:active {
+    transform: scale(0.96);
+  }
+
+  .exclusive-item img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.06));
+  }
+
+  .exclusive-item-name {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3px;
+  }
+
+  .exclusive-item-price {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .exclusive-item-price .mini-coin {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    display: inline-block;
+  }
+
+  /* Bottom Spacer */
+  .bottom-spacer {
+    height: 40px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    margin: 0 20px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Animated gradient line */
+  .gradient-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fe2c55, #a855f7, #25f4ee, transparent);
+    background-size: 200% 100%;
+    animation: gradientMove 3s linear infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  /* Tag Badges */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tag-exclusive {
+    background: linear-gradient(135deg, rgba(254, 44, 85, 0.2), rgba(120, 50, 255, 0.2));
+    color: #fe2c55;
+    border: 1px solid rgba(254, 44, 85, 0.3);
+  }
+
+  .tag-legendary {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.15));
+    color: #FFD700;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+  }
+
+  .tag-new {
+    background: rgba(37, 244, 238, 0.12);
+    color: #25f4ee;
+    border: 1px solid rgba(37, 244, 238, 0.25);
+  }
+
+  /* Floating particles background */
+  .floating-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+  }
+
+  .particle:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; }
+  .particle:nth-child(3) { left: 45%; animation-duration: 10s; animation-delay: 4s; }
+  .particle:nth-child(4) { left: 65%; animation-duration: 9s; animation-delay: 1s; }
+  .particle:nth-child(5) { left: 80%; animation-duration: 11s; animation-delay: 3s; }
+  .particle:nth-child(6) { left: 90%; animation-duration: 7s; animation-delay: 5s; }
+
+  @keyframes floatUp {
+    0% { bottom: -10px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { bottom: 100vh; opacity: 0; }
+  }
+
+  /* Scroll content z-index */
+  .content {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-particles">
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<div class="content">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <h1><span class="live-badge">LIVE</span> <span class="gifts-text">Gifts</span></h1>
+      <button class="header-close">&times;</button>
+    </div>
+    <p class="header-subtitle">Get your exclusive items now!</p>
+  </div>
+
+  <div class="gradient-line"></div>
+
+  <!-- Hero TikTok LIVE Showcase -->
+  <div class="hero-showcase">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="sparkle-container">
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+    </div>
+    <div class="tiktok-live-badge">
+      <div class="tt-live-logo">
+        <span class="tiktok-text">TikTok</span>
+        <span class="live-text">LIVE</span>
+      </div>
+      <span class="tag tag-exclusive">Exclusive Collection</span>
+    </div>
+  </div>
+
+  <!-- Featured Gifts Carousel -->
+  <div class="section-title"><span class="highlight">Featured</span> Gifts</div>
+  <div class="featured-carousel">
+
+    <!-- Fire Phoenix -->
+    <div class="featured-card-wrapper">
+      <div class="featured-card">
+        <div class="featured-card-bg phoenix"></div>
+        <img class="featured-card-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/bfb8425a7e8fa03f9fec05a973a4a506.png~tplv-obj.webp" alt="Fire Phoenix">
+        <div class="featured-card-info">
+          <span class="tag tag-legendary" style="margin-bottom:8px;">Legendary</span>
+          <div class="featured-card-name">Fire Phoenix</div>
+          <div class="featured-card-price"><span class="coin-icon"></span> 89,999</div>
+        </div>
+      </div>
+      <button class="get-btn">GET NOW</button>
+    </div>
+
+    <!-- TikTok Universe -->
+    <div class="featured-card-wrapper">
+      <div class="featured-card">
+        <div class="featured-card-bg universe"></div>
+        <img class="featured-card-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/8f471afbcebfda3841a6cc515e381f58~tplv-obj.webp" alt="TikTok Universe">
+        <div class="featured-card-info">
+          <span class="tag tag-legendary" style="margin-bottom:8px;">Ultimate</span>
+          <div class="featured-card-name">TikTok Universe</div>
+          <div class="featured-card-price"><span class="coin-icon"></span> 199,999</div>
+        </div>
+      </div>
+      <button class="get-btn">GET NOW</button>
+    </div>
+
+    <!-- Lion -->
+    <div class="featured-card-wrapper">
+      <div class="featured-card">
+        <div class="featured-card-bg lion"></div>
+        <img class="featured-card-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/4fb89af2082a290b37d704e20f4fe729~tplv-obj.webp" alt="Lion">
+        <div class="featured-card-info">
+          <span class="tag tag-legendary" style="margin-bottom:8px;">Legendary</span>
+          <div class="featured-card-name">Lion</div>
+          <div class="featured-card-price"><span class="coin-icon"></span> 74,999</div>
+        </div>
+      </div>
+      <button class="get-btn">GET NOW</button>
+    </div>
+
+    <!-- Dragon Flame -->
+    <div class="featured-card-wrapper">
+      <div class="featured-card">
+        <div class="featured-card-bg dragon"></div>
+        <img class="featured-card-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/89b4d1d93c1cc614e3a0903ac7a94e0c~tplv-obj.webp" alt="Dragon Flame">
+        <div class="featured-card-info">
+          <span class="tag tag-legendary" style="margin-bottom:8px;">Legendary</span>
+          <div class="featured-card-name">Dragon Flame</div>
+          <div class="featured-card-price"><span class="coin-icon"></span> 64,999</div>
+        </div>
+      </div>
+      <button class="get-btn">GET NOW</button>
+    </div>
+
+    <!-- Pegasus -->
+    <div class="featured-card-wrapper">
+      <div class="featured-card">
+        <div class="featured-card-bg pegasus"></div>
+        <img class="featured-card-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/f600a2495ab5d250e7da2066484a9383.png~tplv-obj.webp" alt="Pegasus">
+        <div class="featured-card-info">
+          <span class="tag tag-legendary" style="margin-bottom:8px;">Legendary</span>
+          <div class="featured-card-name">Pegasus</div>
+          <div class="featured-card-price"><span class="coin-icon"></span> 119,999</div>
+        </div>
+      </div>
+      <button class="get-btn">GET NOW</button>
+    </div>
+
+    <!-- Phoenix -->
+    <div class="featured-card-wrapper">
+      <div class="featured-card">
+        <div class="featured-card-bg ice"></div>
+        <img class="featured-card-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/ef248375c4167d70c1642731c732c982~tplv-obj.webp" alt="Phoenix">
+        <div class="featured-card-info">
+          <span class="tag tag-legendary" style="margin-bottom:8px;">Legendary</span>
+          <div class="featured-card-name">Phoenix</div>
+          <div class="featured-card-price"><span class="coin-icon"></span> 54,999</div>
+        </div>
+      </div>
+      <button class="get-btn">GET NOW</button>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TikTok Stars Banner -->
+  <div class="stars-section">
+    <div class="stars-banner">
+      <div class="stars-banner-bg"></div>
+      <div class="stars-banner-content">
+        <img class="stars-banner-img" src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/b1667c891ed39fd68ba7252fff7a1e7c~tplv-obj.webp" alt="TikTok Stars">
+        <div class="stars-banner-text">
+          <span class="tag tag-new" style="margin-bottom:6px;">New</span>
+          <h3>TikTok Stars</h3>
+          <p>The ultimate recognition for your favorite creators</p>
+          <div class="stars-price-tag">
+            <span class="mini-coin" style="width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FFA500);display:inline-block;"></span>
+            39,999
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Premium Collection -->
+  <div class="section-title"><span class="highlight">Premium</span> Collection</div>
+  <div class="exclusive-row">
+    <div class="exclusive-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/01793f9afe15f5037a9dc10435c37c85.png~tplv-obj.webp" alt="Zeus">
+      <div class="exclusive-item-name">Zeus</div>
+      <div class="exclusive-item-price"><span class="mini-coin"></span> 34,000</div>
+    </div>
+    <div class="exclusive-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a291aedacf27d22c3fd2d83575d2bee9~tplv-obj.webp" alt="Leon and Lion">
+      <div class="exclusive-item-name">Leon and Lion</div>
+      <div class="exclusive-item-price"><span class="mini-coin"></span> 34,000</div>
+    </div>
+    <div class="exclusive-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/b13105782e8bf8fbefaa83b7af413cee~tplv-obj.webp" alt="TikTok Universe+">
+      <div class="exclusive-item-name">Universe+</div>
+      <div class="exclusive-item-price"><span class="mini-coin"></span> 34,999</div>
+    </div>
+    <div class="exclusive-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/26f3fbcda383e6093a19b8e7351a164c~tplv-obj.webp" alt="Thunder Falcon">
+      <div class="exclusive-item-name">Thunder Falcon</div>
+      <div class="exclusive-item-price"><span class="mini-coin"></span> 39,999</div>
+    </div>
+    <div class="exclusive-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/78260c7f1dac82bd979279b5e04bffeb.png~tplv-obj.webp" alt="Julius">
+      <div class="exclusive-item-name">Julius</div>
+      <div class="exclusive-item-price"><span class="mini-coin"></span> 43,999</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Elite Gifts Grid -->
+  <div class="section-title"><span class="highlight">Elite</span> Gifts</div>
+  <div class="gift-grid">
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/3d837cfcac70929abc0f45e4dc7cee04.png~tplv-obj.webp" alt="Leopard">
+      <div class="gift-item-name">Leopard</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 15,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/588bfdd6e6943a7f2db9a983988b3367.png~tplv-obj.webp" alt="Stallion">
+      <div class="gift-item-name">Stallion</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 15,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/7697f1ab61de520b4ef5fd3cb58d6eab.png~tplv-obj.webp" alt="Snow Leopard">
+      <div class="gift-item-name">Snow Leopard</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 15,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/f7a810a338bc0e69709badd3a596559c.png~tplv-obj.webp" alt="Paris">
+      <div class="gift-item-name">Paris</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 15,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/ec26ec5a61ad0490b70e31d6dbe128bc.png~tplv-obj.webp" alt="Golden Gallop">
+      <div class="gift-item-name">Golden Gallop</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 15,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/12ecc01c2984c5d85bb508e80103a3cb.png~tplv-obj.webp" alt="Amusement Park">
+      <div class="gift-item-name">Amusement Park</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 17,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a598ba4c7024f4d46c1268be4d82f901~tplv-obj.webp" alt="Fly Love">
+      <div class="gift-item-name">Fly Love</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 19,999</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/8173e9b07875cca37caa5219e4903a40~tplv-obj.webp" alt="Castle Fantasy">
+      <div class="gift-item-name">Castle Fantasy</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 20,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/8520d47b59c202a4534c1560a355ae06~tplv-obj.webp" alt="Interstellar">
+      <div class="gift-item-name">Interstellar</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 10,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/df63eee488dc0994f6f5cb2e65f2ae49~tplv-obj.webp" alt="Sunset Speedway">
+      <div class="gift-item-name">Sunset Speedway</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 10,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/5f48599c8d2a7bbc6e6fcf11ba2c809f~tplv-obj.webp" alt="Red Lightning">
+      <div class="gift-item-name">Red Lightning</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 12,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/e36175fdd1bdcda3716a857a509042b2.png~tplv-obj.webp" alt="Cyber Roar">
+      <div class="gift-item-name">Cyber Roar</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 25,999</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/e7ce188da898772f18aaffe49a7bd7db~tplv-obj.webp" alt="Sports Car">
+      <div class="gift-item-name">Sports Car</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 7,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/52d8c2e23c1800e85ad621e431220724.png~tplv-obj.webp" alt="Invincible Hammer">
+      <div class="gift-item-name">Invincible</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 14,999</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/6958244f3eeb69ce754f735b5833a4aa.png~tplv-obj.webp" alt="Leon and Lili">
+      <div class="gift-item-name">Leon & Lili</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 9,699</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/339979831c4320547c9bc13e215f10e2.png~tplv-obj.webp" alt="Maiden Tower">
+      <div class="gift-item-name">Maiden Tower</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 8,000</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- More Premium -->
+  <div class="section-title"><span class="highlight">Rare</span> Gifts</div>
+  <div class="gift-grid">
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/d040c8f602634506b4146cae6085b045.png~tplv-obj.webp" alt="Unicorn Fantasy">
+      <div class="gift-item-name">Unicorn</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 5,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/651e705c26b704d03bc9c06d841808f1.png~tplv-obj.webp" alt="Diamond Gun">
+      <div class="gift-item-name">Diamond Gun</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 5,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/1d067d13988e8754ed6adbebd89b9ee8.png~tplv-obj.webp" alt="Flying Jets">
+      <div class="gift-item-name">Flying Jets</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 5,000</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/002d5e13fd6cd18b7574b43dc4fd13ae.png~tplv-obj.webp" alt="Wolf">
+      <div class="gift-item-name">Wolf</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 5,500</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/8d1281789de0a5dfa69f90ecf0dc1534.png~tplv-obj.webp" alt="Fiery Dragon">
+      <div class="gift-item-name">Fiery Dragon</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 4,888</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/airplane_icon_gold.png~tplv-obj.webp" alt="Private Jet">
+      <div class="gift-item-name">Private Jet</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 4,888</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a7748baba012c9e2d98a30dce7cc5a27~tplv-obj.webp" alt="Leon the Kitten">
+      <div class="gift-item-name">Leon</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 4,888</div>
+    </div>
+    <div class="gift-item">
+      <img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/86c9c8fb5aa76488b075f139dd575dfe.png~tplv-obj.webp" alt="Your Concert">
+      <div class="gift-item-name">Your Concert</div>
+      <div class="gift-item-price"><span class="mini-coin"></span> 4,500</div>
+    </div>
+  </div>
+
+  <div class="bottom-spacer"></div>
+
+</div>
+
+<script>
+  function launchConfetti(btn) {
+    var rect = btn.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top;
+    var container = document.createElement('div');
+    container.className = 'confetti-container';
+    document.body.appendChild(container);
+    var colors = ['#fe2c55', '#25f4ee', '#FFD700', '#a855f7', '#22c55e', '#ff6b6b', '#4ecdc4', '#fff'];
+    for (var i = 0; i < 40; i++) {
+      var piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      var angle = (Math.random() * 360) * Math.PI / 180;
+      var dist = 40 + Math.random() * 120;
+      var x = cx + Math.cos(angle) * dist;
+      var y = cy - 20 + Math.sin(angle) * (dist * 0.5) - Math.random() * 60;
+      piece.style.left = x + 'px';
+      piece.style.top = y + 'px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.width = (5 + Math.random() * 6) + 'px';
+      piece.style.height = (5 + Math.random() * 6) + 'px';
+      piece.style.animationDelay = (Math.random() * 0.3) + 's';
+      piece.style.animationDuration = (0.8 + Math.random() * 0.6) + 's';
+      container.appendChild(piece);
+    }
+    setTimeout(function() { container.remove(); }, 2000);
+  }
+
+  document.querySelectorAll('.get-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (this.classList.contains('selected')) return;
+      launchConfetti(this);
+      this.classList.add('selected');
+      this.textContent = '\u2714';
+    });
+  });
+</script>
+
+</body>
+</html>
